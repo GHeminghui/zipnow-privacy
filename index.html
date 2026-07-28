@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZipNow 隐私政策</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #1d1d1f;
+            --muted: #6e6e73;
+            --primary: #0071e3;
+            --border: #d2d2d7;
+            --code-bg: #f5f5f7;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1c1c1e;
+                --fg: #f5f5f7;
+                --muted: #a1a1a6;
+                --primary: #2997ff;
+                --border: #38383a;
+                --code-bg: #2c2c2e;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 48px 24px 96px;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 8px;
+            letter-spacing: -0.02em;
+        }
+        .last-updated {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .intro {
+            color: var(--fg);
+            font-size: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 32px 0 12px;
+            letter-spacing: -0.01em;
+        }
+        p {
+            margin: 0 0 12px;
+            font-size: 15px;
+        }
+        ul {
+            margin: 0 0 12px;
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+        li::marker {
+            color: var(--primary);
+        }
+        .highlight {
+            margin-top: 12px;
+            padding: 12px 16px;
+            background: var(--code-bg);
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        .contact-box {
+            margin-top: 12px;
+            padding: 16px 20px;
+            background: var(--code-bg);
+            border-radius: 8px;
+        }
+        .contact-box p {
+            margin: 0 0 4px;
+            font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+            font-size: 14px;
+        }
+        footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center;
+        }
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ZipNow 隐私政策</h1>
+        <div class="last-updated">最后更新：2026年7月28日</div>
+
+        <p class="intro">本政策解释 ZipNow（以下简称「本应用」）如何收集、使用和保护您的信息。使用本应用即表示您同意本政策。</p>
+
+        <h2>一、我们收集哪些信息</h2>
+        <p>本应用采用最小化收集原则，仅收集运行所必需的信息：</p>
+        <ul>
+            <li>使用偏好：如默认解压目录、压缩格式选择、清除策略等，存储在本设备 UserDefaults 中</li>
+            <li>订阅状态：通过 Apple StoreKit 2 查询您的订阅交易信息（产品 ID、过期时间），用于判定功能权限</li>
+            <li>首次启动时间：记录首次启动时间戳，用于计算 7 天试用期</li>
+            <li>书签信息：当您授权访问某个目录时，保存安全书签（Security-Scoped Bookmark）以便后续访问</li>
+            <li>运行日志：应用运行时的调试日志，包含操作结果与错误信息，不包含文件内容或密码</li>
+        </ul>
+        <div class="highlight">
+            本应用不收集：您的姓名、邮箱、设备标识符、地理位置、通讯录等个人信息；不读取压缩包内的文件内容。
+        </div>
+
+        <h2>二、我们如何使用信息</h2>
+        <p>收集的信息仅用于：</p>
+        <ul>
+            <li>提供压缩与解压功能</li>
+            <li>判定试用期与订阅状态，控制压缩功能访问</li>
+            <li>保存您的偏好设置，提升使用体验</li>
+            <li>诊断应用问题，改进稳定性</li>
+        </ul>
+        <div class="highlight">
+            我们不会将您的信息用于个性化广告、用户画像或出售给第三方。
+        </div>
+
+        <h2>三、信息存储与安全</h2>
+        <ul>
+            <li>所有偏好设置与订阅状态存储在本设备 UserDefaults 中，不上传到服务器</li>
+            <li>目录授权书签存储在 macOS Keychain，仅本应用可访问</li>
+            <li>订阅交易信息由 Apple StoreKit 管理，本应用仅查询状态，不存储交易凭证</li>
+            <li>日志仅在本地输出（Xcode 控制台或系统统一日志），不导出、不上报</li>
+        </ul>
+
+        <h2>四、第三方服务</h2>
+        <p>本应用使用以下第三方服务：</p>
+        <ul>
+            <li>Apple StoreKit 2：用于订阅管理与购买流程。Apple 的隐私政策适用于您的购买行为，本应用不接触您的支付信息</li>
+            <li>开源组件：本应用使用 libarchive、unrar、LZMA SDK 等开源压缩库，这些库不进行任何网络通信</li>
+        </ul>
+        <div class="highlight">
+            本应用不集成任何广告 SDK、分析 SDK 或第三方追踪 SDK。
+        </div>
+
+        <h2>五、信息共享与披露</h2>
+        <ul>
+            <li>我们不会出售、出租或交易您的个人信息</li>
+            <li>除以下情况外，我们不会与第三方共享您的信息：</li>
+            <li>• 经您明确同意</li>
+            <li>• 法律法规要求或应政府主管部门合法要求</li>
+            <li>• 为完成订阅退款等必要的 Apple 服务流程</li>
+        </ul>
+
+        <h2>六、您的隐私权利</h2>
+        <p>您享有以下权利：</p>
+        <ul>
+            <li>访问权：您可在本应用设置页查看当前订阅状态</li>
+            <li>删除权：卸载本应用将清除所有本地存储的偏好与日志</li>
+            <li>撤回授权权：您可在系统设置中取消本应用的文件访问权限</li>
+            <li>订阅管理权：您可在 App Store 账户设置中管理或取消订阅</li>
+        </ul>
+
+        <h2>七、未成年人隐私</h2>
+        <p>本应用不面向 13 岁以下儿童，不故意收集儿童信息。如您是家长且发现您的孩子向我们提供了个人信息，请通过下方联系方式联系我们，我们将及时删除相关信息。</p>
+
+        <h2>八、隐私政策变更</h2>
+        <p>我们可能会不时更新本隐私政策。更新后的政策将随应用新版本一同发布，并在应用内显示「最后更新」日期。继续使用本应用即视为您同意更新后的政策。</p>
+
+        <h2>九、联系我们</h2>
+        <p>如您对本隐私政策有任何疑问、建议或投诉，可通过以下方式联系我们：</p>
+        <div class="contact-box">
+            <p>邮箱：support@hmh.dev</p>
+        </div>
+
+        <footer>
+            © 2026 ZipNow. 本政策由 GitHub Pages 托管。
+        </footer>
+    </div>
+</body>
+</html>
