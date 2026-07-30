@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZipNow 帮助</title>
+    <title>ZipNow 帮助 / Help</title>
     <style>
         :root {
             --primary: #007aff;
@@ -112,172 +112,227 @@
             font-weight: 600;
             margin-bottom: 6px;
         }
+        /* 语言切换按钮 */
+        .lang-switch {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-muted);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 13px;
+            color: var(--text);
+            cursor: pointer;
+            font-family: inherit;
+            z-index: 100;
+            transition: opacity 0.2s;
+        }
+        .lang-switch:hover { opacity: 0.8; }
+        /* 隐藏非当前语言的内容 */
+        [data-lang]:not(.active) { display: none; }
     </style>
 </head>
 <body>
+<button class="lang-switch" id="langSwitch" onclick="toggleLang()">EN</button>
 <div class="container">
     <header>
-        <h1>ZipNow 帮助</h1>
-        <p class="subtitle">Mac 上的轻量级解压缩工具 · 最后更新：2026年7月30日</p>
+        <h1><span data-lang="zh" class="active">ZipNow 帮助</span><span data-lang="en">ZipNow Help</span></h1>
+        <p class="subtitle"><span data-lang="zh" class="active">Mac 上的轻量级解压缩工具 · 最后更新：2026年7月30日</span><span data-lang="en">Lightweight archive utility for Mac · Last updated: July 30, 2026</span></p>
     </header>
 
-    <h2>快速入门</h2>
-    <p>ZipNow 提供三种使用方式，任选其一：</p>
+    <h2><span data-lang="zh" class="active">快速入门</span><span data-lang="en">Quick Start</span></h2>
+    <p><span data-lang="zh" class="active">ZipNow 提供三种使用方式，任选其一：</span><span data-lang="en">ZipNow offers three ways to use it, pick any:</span></p>
     <ol>
-        <li><strong>拖拽解压</strong>：将压缩包拖入主窗口的拖拽区，自动开始解压</li>
-        <li><strong>双击打开</strong>：在 Finder 中双击压缩包，ZipNow 会询问解压目标</li>
-        <li><strong>右键菜单</strong>：在 Finder 中右键点击文件，选择「用 ZipNow 解压」或「用 ZipNow 压缩」</li>
+        <li><span data-lang="zh" class="active"><strong>拖拽解压</strong>：将压缩包拖入主窗口的拖拽区，自动开始解压</span><span data-lang="en"><strong>Drag &amp; Drop</strong>: Drag archives into the drop zone to extract automatically</span></li>
+        <li><span data-lang="zh" class="active"><strong>双击打开</strong>：在 Finder 中双击压缩包，ZipNow 会询问解压目标</span><span data-lang="en"><strong>Double-click</strong>: Double-click an archive in Finder; ZipNow will ask for the extraction target</span></li>
+        <li><span data-lang="zh" class="active"><strong>右键菜单</strong>：在 Finder 中右键点击文件，选择「用 ZipNow 解压」或「用 ZipNow 压缩」</span><span data-lang="en"><strong>Context menu</strong>: Right-click a file in Finder and choose "Extract with ZipNow" or "Compress with ZipNow"</span></li>
     </ol>
     <div class="tip">
-        首次解压到某个目录时，ZipNow 会请求目录访问权限。授权后，该目录后续解压将自动完成，无需再次授权。
+        <span data-lang="zh" class="active">首次解压到某个目录时，ZipNow 会请求目录访问权限。授权后，该目录后续解压将自动完成，无需再次授权。</span>
+        <span data-lang="en">On first extraction to a folder, ZipNow requests folder access. Once granted, subsequent extractions to that folder complete automatically.</span>
     </div>
 
-    <h2>支持的格式</h2>
-    <h3>解压（读取）</h3>
+    <h2><span data-lang="zh" class="active">支持的格式</span><span data-lang="en">Supported Formats</span></h2>
+    <h3><span data-lang="zh" class="active">解压（读取）</span><span data-lang="en">Extraction (Read)</span></h3>
     <ul>
-        <li>ZIP（含 AES-256 加密）</li>
-        <li>RAR（含加密）</li>
-        <li>7z（含加密）</li>
-        <li>TAR / TAR.GZ / TAR.BZ2 / TAR.XZ</li>
-        <li>GZIP / BZIP2 / XZ（单文件）</li>
-        <li>ISO 镜像</li>
+        <li><span data-lang="zh" class="active">ZIP（含 AES-256 加密）</span><span data-lang="en">ZIP (including AES-256 encrypted)</span></li>
+        <li><span data-lang="zh" class="active">RAR（含加密）</span><span data-lang="en">RAR (including encrypted)</span></li>
+        <li><span data-lang="zh" class="active">7z（含加密）</span><span data-lang="en">7z (including encrypted)</span></li>
+        <li><span data-lang="zh" class="active">TAR / TAR.GZ / TAR.BZ2 / TAR.XZ</span><span data-lang="en">TAR / TAR.GZ / TAR.BZ2 / TAR.XZ</span></li>
+        <li><span data-lang="zh" class="active">GZIP / BZIP2 / XZ（单文件）</span><span data-lang="en">GZIP / BZIP2 / XZ (single file)</span></li>
+        <li><span data-lang="zh" class="active">ISO 镜像</span><span data-lang="en">ISO images</span></li>
     </ul>
-    <h3>压缩（写入）</h3>
+    <h3><span data-lang="zh" class="active">压缩（写入）</span><span data-lang="en">Compression (Write)</span></h3>
     <ul>
-        <li>ZIP（默认，支持 AES-256 加密）</li>
-        <li>TAR.GZ</li>
-        <li>TAR.BZ2</li>
-    </ul>
-    <div class="tip">
-        7z 压缩写入将在 v1.1 版本支持。当前已支持 7z 解压。
-    </div>
-
-    <h2>解压选项</h2>
-    <h3>解压到此处</h3>
-    <p>解压到压缩包所在目录的同名子文件夹。例如 <code>归档.zip</code> 解压到 <code>归档/</code> 文件夹。</p>
-    <h3>解压到...</h3>
-    <p>自定义选择解压目标目录。</p>
-    <h3>智能结构检测</h3>
-    <p>如果压缩包内只有一个根目录，ZipNow 会自动避免双层嵌套；如果有多个顶级条目，会自动创建同名子文件夹。</p>
-
-    <h2>压缩选项</h2>
-    <p>拖入普通文件（非压缩包）后会弹出压缩配置面板：</p>
-    <ul>
-        <li><strong>格式</strong>：ZIP / TAR.GZ / TAR.BZ2</li>
-        <li><strong>压缩级别</strong>：默认级别 6（平衡速度与体积）</li>
-        <li><strong>加密</strong>：ZIP 格式可设置密码（AES-256）</li>
-        <li><strong>完成后行为</strong>：在 Finder 中显示 / 打开目录 / 无</li>
-    </ul>
-    <p>选择会自动记忆，下次拖入时套用上次的配置（仍可修改）。</p>
-
-    <h2>Finder 右键菜单</h2>
-    <p>ZipNow 会在以下目录提供 Finder 右键菜单：</p>
-    <ul>
-        <li>下载（Downloads）</li>
-        <li>桌面（Desktop）</li>
-        <li>文稿（Documents）</li>
+        <li><span data-lang="zh" class="active">ZIP（默认，支持 AES-256 加密）</span><span data-lang="en">ZIP (default, supports AES-256 encryption)</span></li>
+        <li><span data-lang="zh" class="active">TAR.GZ</span><span data-lang="en">TAR.GZ</span></li>
+        <li><span data-lang="zh" class="active">TAR.BZ2</span><span data-lang="en">TAR.BZ2</span></li>
     </ul>
     <div class="tip">
-        选中压缩包右键可见「解压」选项；选中普通文件右键可见「压缩」选项。
+        <span data-lang="zh" class="active">7z 压缩写入将在 v1.1 版本支持。当前已支持 7z 解压。</span>
+        <span data-lang="en">7z compression will be added in v1.1. 7z extraction is already supported.</span>
     </div>
 
-    <h2>设置项说明</h2>
-    <h3>解压</h3>
+    <h2><span data-lang="zh" class="active">解压选项</span><span data-lang="en">Extraction Options</span></h2>
+    <h3><span data-lang="zh" class="active">解压到此处</span><span data-lang="en">Extract Here</span></h3>
+    <p><span data-lang="zh" class="active">解压到压缩包所在目录的同名子文件夹。例如 <code>归档.zip</code> 解压到 <code>归档/</code> 文件夹。</span><span data-lang="en">Extracts to a subfolder named after the archive in the same directory. For example, <code>archive.zip</code> extracts to <code>archive/</code>.</span></p>
+    <h3><span data-lang="zh" class="active">解压到...</span><span data-lang="en">Extract to...</span></h3>
+    <p><span data-lang="zh" class="active">自定义选择解压目标目录。</span><span data-lang="en">Choose a custom destination folder.</span></p>
+    <h3><span data-lang="zh" class="active">智能结构检测</span><span data-lang="en">Smart Structure Detection</span></h3>
+    <p><span data-lang="zh" class="active">如果压缩包内只有一个根目录，ZipNow 会自动避免双层嵌套；如果有多个顶级条目，会自动创建同名子文件夹。</span><span data-lang="en">If the archive contains a single root folder, ZipNow avoids double nesting; if it has multiple top-level entries, a same-named subfolder is created automatically.</span></p>
+
+    <h2><span data-lang="zh" class="active">压缩选项</span><span data-lang="en">Compression Options</span></h2>
+    <p><span data-lang="zh" class="active">拖入普通文件（非压缩包）后会弹出压缩配置面板：</span><span data-lang="en">Dragging regular files (non-archives) opens the compression panel:</span></p>
     <ul>
-        <li><strong>默认解压目录</strong>：压缩包所在目录 / 每次询问 / 自定义目录</li>
-        <li><strong>解压后行为</strong>：在 Finder 中显示 / 打开 / 无</li>
-        <li><strong>同名冲突策略</strong>：自动编号 / 覆盖 / 合并</li>
+        <li><span data-lang="zh" class="active"><strong>格式</strong>：ZIP / TAR.GZ / TAR.BZ2</span><span data-lang="en"><strong>Format</strong>: ZIP / TAR.GZ / TAR.BZ2</span></li>
+        <li><span data-lang="zh" class="active"><strong>压缩级别</strong>：默认级别 6（平衡速度与体积）</span><span data-lang="en"><strong>Level</strong>: Default level 6 (balances speed and size)</span></li>
+        <li><span data-lang="zh" class="active"><strong>加密</strong>：ZIP 格式可设置密码（AES-256）</span><span data-lang="en"><strong>Encryption</strong>: ZIP supports password (AES-256)</span></li>
+        <li><span data-lang="zh" class="active"><strong>完成后行为</strong>：在 Finder 中显示 / 打开目录 / 无</span><span data-lang="en"><strong>After completion</strong>: Reveal in Finder / Open folder / None</span></li>
     </ul>
-    <h3>压缩</h3>
+    <p><span data-lang="zh" class="active">选择会自动记忆，下次拖入时套用上次的配置（仍可修改）。</span><span data-lang="en">Choices are remembered and applied next time (still editable).</span></p>
+
+    <h2><span data-lang="zh" class="active">Finder 右键菜单</span><span data-lang="en">Finder Context Menu</span></h2>
+    <p><span data-lang="zh" class="active">ZipNow 会在以下目录提供 Finder 右键菜单：</span><span data-lang="en">ZipNow provides Finder context menu items in these folders:</span></p>
     <ul>
-        <li><strong>默认压缩格式</strong>：ZIP / TAR.GZ / TAR.BZ2</li>
-        <li><strong>压缩后行为</strong>：在 Finder 中显示 / 打开 / 无</li>
+        <li><span data-lang="zh" class="active">下载（Downloads）</span><span data-lang="en">Downloads</span></li>
+        <li><span data-lang="zh" class="active">桌面（Desktop）</span><span data-lang="en">Desktop</span></li>
+        <li><span data-lang="zh" class="active">文稿（Documents）</span><span data-lang="en">Documents</span></li>
     </ul>
-    <h3>任务</h3>
+    <div class="tip">
+        <span data-lang="zh" class="active">选中压缩包右键可见「解压」选项；选中普通文件右键可见「压缩」选项。</span>
+        <span data-lang="en">Right-click an archive to see "Extract"; right-click regular files to see "Compress".</span>
+    </div>
+
+    <h2><span data-lang="zh" class="active">设置项说明</span><span data-lang="en">Settings</span></h2>
+    <h3><span data-lang="zh" class="active">解压</span><span data-lang="en">Extraction</span></h3>
     <ul>
-        <li><strong>最大并发任务数</strong>：1-4，默认 2</li>
-        <li><strong>清除已完成任务</strong>：立即 / 退出时 / 手动（默认）</li>
+        <li><span data-lang="zh" class="active"><strong>默认解压目录</strong>：压缩包所在目录 / 每次询问 / 自定义目录</span><span data-lang="en"><strong>Default destination</strong>: Same as archive / Ask every time / Custom folder</span></li>
+        <li><span data-lang="zh" class="active"><strong>解压后行为</strong>：在 Finder 中显示 / 打开 / 无</span><span data-lang="en"><strong>After extraction</strong>: Reveal in Finder / Open / None</span></li>
+        <li><span data-lang="zh" class="active"><strong>同名冲突策略</strong>：自动编号 / 覆盖 / 合并</span><span data-lang="en"><strong>Name conflict</strong>: Auto-rename / Overwrite / Merge</span></li>
     </ul>
-    <h3>通用</h3>
+    <h3><span data-lang="zh" class="active">压缩</span><span data-lang="en">Compression</span></h3>
     <ul>
-        <li><strong>启动时打开主窗口</strong>：默认开启</li>
-        <li><strong>外观</strong>：跟随系统 / 亮色 / 暗色</li>
-        <li><strong>任务完成通知</strong>：默认开启</li>
-        <li><strong>Finder 右键操作</strong>：弹窗激活 / 静默后台</li>
+        <li><span data-lang="zh" class="active"><strong>默认压缩格式</strong>：ZIP / TAR.GZ / TAR.BZ2</span><span data-lang="en"><strong>Default format</strong>: ZIP / TAR.GZ / TAR.BZ2</span></li>
+        <li><span data-lang="zh" class="active"><strong>压缩后行为</strong>：在 Finder 中显示 / 打开 / 无</span><span data-lang="en"><strong>After compression</strong>: Reveal in Finder / Open / None</span></li>
+    </ul>
+    <h3><span data-lang="zh" class="active">任务</span><span data-lang="en">Tasks</span></h3>
+    <ul>
+        <li><span data-lang="zh" class="active"><strong>最大并发任务数</strong>：1-4，默认 2</span><span data-lang="en"><strong>Max concurrent tasks</strong>: 1–4, default 2</span></li>
+        <li><span data-lang="zh" class="active"><strong>清除已完成任务</strong>：立即 / 退出时 / 手动（默认）</span><span data-lang="en"><strong>Clear completed tasks</strong>: Immediately / On exit / Manual (default)</span></li>
+    </ul>
+    <h3><span data-lang="zh" class="active">通用</span><span data-lang="en">General</span></h3>
+    <ul>
+        <li><span data-lang="zh" class="active"><strong>启动时打开主窗口</strong>：默认开启</span><span data-lang="en"><strong>Open main window on launch</strong>: Default on</span></li>
+        <li><span data-lang="zh" class="active"><strong>外观</strong>：跟随系统 / 亮色 / 暗色</span><span data-lang="en"><strong>Appearance</strong>: Follow system / Light / Dark</span></li>
+        <li><span data-lang="zh" class="active"><strong>任务完成通知</strong>：默认开启</span><span data-lang="en"><strong>Task notifications</strong>: Default on</span></li>
+        <li><span data-lang="zh" class="active"><strong>Finder 右键操作</strong>：弹窗激活 / 静默后台</span><span data-lang="en"><strong>Finder context action</strong>: Activate window / Silent background</span></li>
     </ul>
 
-    <h2>订阅与付费</h2>
-    <h3>免费功能</h3>
-    <p>解压功能完全免费，无格式限制，无广告。</p>
-    <h3>付费功能</h3>
-    <p>压缩功能需订阅。新用户享有 <strong>7 天免费试用</strong>，试用期内可使用全部压缩功能。</p>
-    <h3>订阅管理</h3>
+    <h2><span data-lang="zh" class="active">购买与付费</span><span data-lang="en">Purchase &amp; Pricing</span></h2>
+    <h3><span data-lang="zh" class="active">免费功能</span><span data-lang="en">Free Features</span></h3>
+    <p><span data-lang="zh" class="active">解压功能完全免费，无格式限制，无广告。基础 zip 压缩同样免费。</span><span data-lang="en">Extraction is completely free with no format limits and no ads. Basic ZIP compression is also free.</span></p>
+    <h3><span data-lang="zh" class="active">Pro 永久版</span><span data-lang="en">Pro Lifetime</span></h3>
+    <p><span data-lang="zh" class="active">高级压缩功能（7z 压缩、AES-256 加密、自定义压缩级别等）需购买 <strong>永久版</strong>。新用户享有 <strong>7 天免费试用</strong>，试用期内可体验全部压缩功能。</span><span data-lang="en">Advanced compression (7z compression, AES-256 encryption, custom levels) requires the <strong>Lifetime</strong> purchase. New users get a <strong>7-day free trial</strong> to experience all compression features.</span></p>
+    <h3><span data-lang="zh" class="active">购买管理</span><span data-lang="en">Purchase Management</span></h3>
     <ul>
-        <li>在 App 设置页 → 订阅 查看当前状态</li>
-        <li>取消订阅请前往 <strong>系统设置 → Apple ID → 订阅</strong></li>
-        <li>订阅到期后压缩功能将不可用，解压功能不受影响</li>
+        <li><span data-lang="zh" class="active">在 App 设置页 → 会员 查看当前状态</span><span data-lang="en">View current status in Settings → Membership</span></li>
+        <li><span data-lang="zh" class="active">一次购买永久使用，无订阅费、无自动续费</span><span data-lang="en">One-time purchase for lifetime use; no subscription, no auto-renewal</span></li>
+        <li><span data-lang="zh" class="active">如需退款，请在 App Store 账户设置中查看购买记录并申请退款</span><span data-lang="en">For refunds, view purchase history in App Store account settings and request a refund</span></li>
+        <li><span data-lang="zh" class="active">重新安装 App 后点击"已购买？恢复购买"即可恢复权益</span><span data-lang="en">After reinstalling, tap "Already purchased? Restore" to restore entitlement</span></li>
     </ul>
 
-    <h2>常见问题</h2>
+    <h2><span data-lang="zh" class="active">常见问题</span><span data-lang="en">FAQ</span></h2>
 
     <div class="faq-item">
-        <p class="faq-q">Q：解压时提示「需要密码」？</p>
-        <p>A：该压缩包已加密。请输入正确密码后继续。密码错误连续 3 次后任务失败，可重试。</p>
+        <p class="faq-q"><span data-lang="zh" class="active">Q：解压时提示「需要密码」？</span><span data-lang="en">Q: "Password required" during extraction?</span></p>
+        <p><span data-lang="zh" class="active">A：该压缩包已加密。请输入正确密码后继续。密码错误连续 3 次后任务失败，可重试。</span><span data-lang="en">A: The archive is encrypted. Enter the correct password to continue. After 3 wrong attempts the task fails; you can retry.</span></p>
     </div>
 
     <div class="faq-item">
-        <p class="faq-q">Q：解压后文件在哪？</p>
-        <p>A：默认解压到压缩包所在目录的同名子文件夹。可在设置页修改默认解压目录。任务完成后点击「在 Finder 中显示」可快速定位。</p>
+        <p class="faq-q"><span data-lang="zh" class="active">Q：解压后文件在哪？</span><span data-lang="en">Q: Where are the extracted files?</span></p>
+        <p><span data-lang="zh" class="active">A：默认解压到压缩包所在目录的同名子文件夹。可在设置页修改默认解压目录。任务完成后点击「在 Finder 中显示」可快速定位。</span><span data-lang="en">A: By default, extracted to a subfolder named after the archive in the same directory. Change the default in Settings. Click "Reveal in Finder" after completion to locate them.</span></p>
     </div>
 
     <div class="faq-item">
-        <p class="faq-q">Q：为什么首次解压要授权目录？</p>
-        <p>A：macOS 沙盒要求 App 访问目录需用户明确授权。授权一次后，该目录后续解压自动完成（通过安全书签记忆权限）。</p>
+        <p class="faq-q"><span data-lang="zh" class="active">Q：为什么首次解压要授权目录？</span><span data-lang="en">Q: Why does the first extraction ask for folder access?</span></p>
+        <p><span data-lang="zh" class="active">A：macOS 沙盒要求 App 访问目录需用户明确授权。授权一次后，该目录后续解压自动完成（通过安全书签记忆权限）。</span><span data-lang="en">A: macOS sandbox requires explicit user consent for folder access. Once granted, subsequent extractions to that folder are automatic (via security-scoped bookmarks).</span></p>
     </div>
 
     <div class="faq-item">
-        <p class="faq-q">Q：RAR 文件能解压吗？</p>
-        <p>A：可以。ZipNow 内置 unrar 引擎，支持 RAR4/RAR5 及加密 RAR 解压。</p>
+        <p class="faq-q"><span data-lang="zh" class="active">Q：RAR 文件能解压吗？</span><span data-lang="en">Q: Can it extract RAR files?</span></p>
+        <p><span data-lang="zh" class="active">A：可以。ZipNow 内置 unrar 引擎，支持 RAR4/RAR5 及加密 RAR 解压。</span><span data-lang="en">A: Yes. ZipNow ships the unrar engine, supporting RAR4/RAR5 and encrypted RAR extraction.</span></p>
     </div>
 
     <div class="faq-item">
-        <p class="faq-q">Q：压缩后文件多大？</p>
-        <p>A：取决于文件类型和压缩级别。已压缩的文件（如 JPEG、MP4）再压缩体积变化不大；文本类文件压缩效果明显。</p>
+        <p class="faq-q"><span data-lang="zh" class="active">Q：压缩后文件多大？</span><span data-lang="en">Q: How big are compressed files?</span></p>
+        <p><span data-lang="zh" class="active">A：取决于文件类型和压缩级别。已压缩的文件（如 JPEG、MP4）再压缩体积变化不大；文本类文件压缩效果明显。</span><span data-lang="en">A: Depends on file type and compression level. Already-compressed files (JPEG, MP4) shrink little; text files compress well.</span></p>
     </div>
 
     <div class="faq-item">
-        <p class="faq-q">Q：如何让 ZipNow 成为默认打开方式？</p>
-        <p>A：在 Finder 中右键压缩包 → 显示简介 → 「打开方式」选择 ZipNow → 点击「全部更改」。或在系统设置 → 通用 → 默认应用中设置。</p>
+        <p class="faq-q"><span data-lang="zh" class="active">Q：如何让 ZipNow 成为默认打开方式？</span><span data-lang="en">Q: How to make ZipNow the default archive app?</span></p>
+        <p><span data-lang="zh" class="active">A：在 Finder 中右键压缩包 → 显示简介 → 「打开方式」选择 ZipNow → 点击「全部更改」。或在系统设置 → 通用 → 默认应用中设置。</span><span data-lang="en">A: Right-click an archive in Finder → Get Info → "Open with" → choose ZipNow → "Change All". Or set it in System Settings → General → Default Apps.</span></p>
     </div>
 
     <div class="faq-item">
-        <p class="faq-q">Q：任务失败了怎么办？</p>
-        <p>A：在任务列表点击「重试」按钮。常见原因：密码错误、磁盘空间不足、压缩包损坏、目标目录无写权限。</p>
+        <p class="faq-q"><span data-lang="zh" class="active">Q：任务失败了怎么办？</span><span data-lang="en">Q: What if a task fails?</span></p>
+        <p><span data-lang="zh" class="active">A：在任务列表点击「重试」按钮。常见原因：密码错误、磁盘空间不足、压缩包损坏、目标目录无写权限。</span><span data-lang="en">A: Click "Retry" in the task list. Common causes: wrong password, low disk space, corrupted archive, no write permission.</span></p>
     </div>
 
     <div class="faq-item">
-        <p class="faq-q">Q：外观可以单独设置吗？</p>
-        <p>A：可以。设置页 → 通用 → 外观，可选「跟随系统」「亮色」「暗色」，即时生效。</p>
+        <p class="faq-q"><span data-lang="zh" class="active">Q：外观可以单独设置吗？</span><span data-lang="en">Q: Can I set appearance independently?</span></p>
+        <p><span data-lang="zh" class="active">A：可以。设置页 → 通用 → 外观，可选「跟随系统」「亮色」「暗色」，即时生效。</span><span data-lang="en">A: Yes. Settings → General → Appearance: "Follow System", "Light", or "Dark". Takes effect immediately.</span></p>
     </div>
 
-    <h2>隐私与安全</h2>
-    <p>ZipNow 采用最小化收集原则，不收集任何个人信息，不集成广告或追踪 SDK。所有文件操作在本地完成，不上传服务器。详见 <a href="https://gheminghui.github.io/zipnow-privacy/">隐私政策</a>。</p>
+    <h2><span data-lang="zh" class="active">隐私与安全</span><span data-lang="en">Privacy &amp; Security</span></h2>
+    <p><span data-lang="zh" class="active">ZipNow 采用最小化收集原则，不收集任何个人信息，不集成广告或追踪 SDK。所有文件操作在本地完成，不上传服务器。详见 <a href="https://gheminghui.github.io/zipnow-privacy/">隐私政策</a>。</span><span data-lang="en">ZipNow follows a minimal-collection principle: no personal data collected, no ads or tracking SDKs. All file operations happen locally and nothing is uploaded. See the <a href="https://gheminghui.github.io/zipnow-privacy/">Privacy Policy</a>.</span></p>
 
-    <h2>快捷键</h2>
+    <h2><span data-lang="zh" class="active">快捷键</span><span data-lang="en">Shortcuts</span></h2>
     <ul>
-        <li><kbd>⌘</kbd> + <kbd>Q</kbd>：退出 ZipNow</li>
-        <li><kbd>⌘</kbd> + <kbd>M</kbd>：最小化窗口</li>
-        <li><kbd>⌘</kbd> + <kbd>,</kbd>：打开设置</li>
-        <li><kbd>Esc</kbd>：取消当前任务（在任务列表中）</li>
+        <li><span data-lang="zh" class="active"><kbd>⌘</kbd> + <kbd>Q</kbd>：退出 ZipNow</span><span data-lang="en"><kbd>⌘</kbd> + <kbd>Q</kbd>: Quit ZipNow</span></li>
+        <li><span data-lang="zh" class="active"><kbd>⌘</kbd> + <kbd>M</kbd>：最小化窗口</span><span data-lang="en"><kbd>⌘</kbd> + <kbd>M</kbd>: Minimize window</span></li>
+        <li><span data-lang="zh" class="active"><kbd>⌘</kbd> + <kbd>,</kbd>：打开设置</span><span data-lang="en"><kbd>⌘</kbd> + <kbd>,</kbd>: Open Settings</span></li>
+        <li><span data-lang="zh" class="active"><kbd>Esc</kbd>：取消当前任务（在任务列表中）</span><span data-lang="en"><kbd>Esc</kbd>: Cancel current task (in task list)</span></li>
     </ul>
 
     <div class="contact">
-        <h3>需要更多帮助？</h3>
-        <p>如有疑问、建议或遇到问题，欢迎联系我们：</p>
+        <h3><span data-lang="zh" class="active">需要更多帮助？</span><span data-lang="en">Need more help?</span></h3>
+        <p><span data-lang="zh" class="active">如有疑问、建议或遇到问题，欢迎联系我们：</span><span data-lang="en">Questions, suggestions, or issues? Contact us:</span></p>
         <p style="margin-top: 12px;">
-            <a href="mailto:hmh.zipnow@gmail.com?subject=ZipNow%20帮助">hmh.zipnow@gmail.com</a>
+            <a href="mailto:zipnow2026@163.com?subject=ZipNow%20帮助">zipnow2026@163.com</a>
         </p>
     </div>
 </div>
+
+<script>
+    // 语言切换逻辑：
+    // 1. 首次访问根据 navigator.language 自动判定（zh* → 中文，其他 → 英文）
+    // 2. 用户手动切换后记到 localStorage，后续访问以用户选择为准
+    // 3. 右上角按钮显示"切换到的目标语言"
+    (function() {
+        var saved = localStorage.getItem('zipnow-lang');
+        var lang = saved || (/^zh/i.test(navigator.language) ? 'zh' : 'en');
+        applyLang(lang);
+
+        function applyLang(l) {
+            // 移除所有 active
+            document.querySelectorAll('[data-lang]').forEach(function(el) {
+                el.classList.toggle('active', el.getAttribute('data-lang') === l);
+            });
+            // 更新按钮文字（显示目标语言）
+            var btn = document.getElementById('langSwitch');
+            if (btn) btn.textContent = (l === 'zh' ? 'EN' : '中文');
+            // 更新 html lang 属性
+            document.documentElement.lang = (l === 'zh' ? 'zh-CN' : 'en');
+        }
+        // 暴露给 onclick
+        window.toggleLang = function() {
+            var current = localStorage.getItem('zipnow-lang') || (/^zh/i.test(navigator.language) ? 'zh' : 'en');
+            var next = (current === 'zh' ? 'en' : 'zh');
+            localStorage.setItem('zipnow-lang', next);
+            applyLang(next);
+        };
+    })();
+</script>
 </body>
 </html>
